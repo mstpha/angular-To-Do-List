@@ -1,8 +1,16 @@
 <h1>Liste des tâches</h1>
 <button class="btn btn-primary" (click)="setAction('add')">Ajouter une tâche</button>
+
 @if(action === "add"){
-<app-tasks-add></app-tasks-add>
+  <app-tasks-add></app-tasks-add>
 }
+
+@if(action === "edit" && selectedTaskId){
+  <app-tasks-edit [taskId]="selectedTaskId" (onEditComplete)="closeEdit()"></app-tasks-edit>
+}
+
+
+
 <table class="table">
   <thead>
     <tr>
@@ -19,8 +27,8 @@
       <td>{{task.taskName}}</td>
       <td>{{task.taskStatus}}</td>
       <td>
-        <button class="btn btn-success">Editer</button>
-        <button class="btn btn-danger">Supprimer</button>
+        <button class="btn btn-success" (click)="setAction('edit', task.id)">Editer</button>
+        <button (click)="deleteTask(task.id)" class="btn btn-danger">Supprimer</button>
       </td>
     </tr>
     }

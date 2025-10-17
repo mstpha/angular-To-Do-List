@@ -1,0 +1,28 @@
+@if(task) {
+<form>
+  <div class="mb-3">
+    <label for="taskName" class="form-label">Tâche</label>
+    <input 
+      type="text" 
+      class="form-control" 
+      id="taskName" 
+      [value]="task.taskName"
+      #taskName>
+  </div>
+
+  <div class="mb-3">
+    <label for="taskStatus" class="form-label">État</label>
+    <select class="form-control" id="taskStatus" #taskStatus>
+      <option value="pending" [selected]="task.taskStatus === 'pending'">Pending</option>
+      <option value="completed" [selected]="task.taskStatus === 'completed'">Completed</option>
+    </select>
+  </div>
+
+  <button 
+    type="button" 
+    class="btn btn-success" 
+    (click)="editTask(taskName.value, taskStatus.value)">
+    Mettre à jour
+  </button>
+</form>
+}

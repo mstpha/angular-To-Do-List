@@ -23,6 +23,9 @@ export class TaskService {
   }
 
   getNewId() : number{
+    if (this.tasks.length===0){
+      return 1;
+    }
     return this.tasks[this.tasks.length - 1] . id + 1
   }
 
@@ -35,11 +38,13 @@ export class TaskService {
     this.tasks = this.tasks.map(
       (t:Task) => (task.id === t.id)?task:t
     );
+    this.tasksUpdated.next([...this.tasks]);
   }
 
   deleteTask(id : number) : void{
     this.tasks = this.tasks.filter(
       (t:Task) => t.id !== id
     );
+    this.tasksUpdated.next([...this.tasks]);
   }
 }
